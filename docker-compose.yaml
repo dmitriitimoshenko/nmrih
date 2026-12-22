@@ -101,7 +101,7 @@ services:
 
   redis:
     container_name: nmrih_redis
-    image: redis:8.2.0-alpine
+    image: redis:8.12.2-alpine
     restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD}", "--port", "7379"]
     environment:
