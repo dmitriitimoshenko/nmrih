@@ -44,9 +44,9 @@ function App() {
             </td>
           </tr>
           {width <= 800 ? (
-            <div>
+            <>
               <tr>
-                <td>
+                <td colSpan="2">
                   <h3>Top Countries</h3>
                   <div className="pie-chart-container">
                     <CountryPieChart />
@@ -54,14 +54,14 @@ function App() {
                 </td>
               </tr>
               <tr>
-                <td>
+                <td colSpan="2">
                   <h3>Player Info</h3>
                   <div className="players-info">
                     <PlayersInfo />
                   </div>
                 </td>
               </tr>
-            </div>
+            </>
           ) : (
             <tr>
               <td>

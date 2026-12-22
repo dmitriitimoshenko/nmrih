@@ -61,8 +61,8 @@ Both pins live in `nmrih_server/Dockerfile` and are the single source of truth â
 the `Makefile` and CI read the SourceMod one from there.
 
 ```dockerfile
-ARG METAMOD_VERSION=1.12.0-git1226
-ARG SOURCEMOD_VERSION=1.12.0-git7253
+ARG METAMOD_VERSION=1.12.0-git1231
+ARG SOURCEMOD_VERSION=1.12.0-git7268
 ```
 
 Bump them, then `make plugins` (recompiles against the new SourceMod) and

@@ -48,7 +48,7 @@ const CountryPieChart = () => {
             contentStyle={{ backgroundColor: "#333", border: "none", color: "#fff" }}
             formatter={(value, name) => [`${Number(value).toFixed(2)}%`, name]}
           />
-          <Legend wrapperStyle={{ color: "#fff" }} />
+          <Legend itemSorter={null} wrapperStyle={{ color: "#fff" }} />
         </PieChart>
       </ResponsiveContainer>
     </div>

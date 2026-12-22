@@ -30,8 +30,8 @@ RUN dpkg --add-architecture i386 \
 #   docker compose build --build-arg SOURCEMOD_VERSION=1.13.0-gitXXXX nmrih_server
 # Available builds: https://www.sourcemm.net/downloads.php and
 # https://www.sourcemod.net/downloads.php
-ARG METAMOD_VERSION=1.12.0-git1226
-ARG SOURCEMOD_VERSION=1.12.0-git7253
+ARG METAMOD_VERSION=1.12.0-git1231
+ARG SOURCEMOD_VERSION=1.12.0-git7268
 
 ENV STEAM_APP_ID=317670 \
     SERVER_DIR=/srv/nmrih \
@@ -43,7 +43,7 @@ ENV STEAM_APP_ID=317670 \
 # Both archives unpack straight into the mod directory: they carry addons/ and
 # cfg/ at their root, including the metamod.vdf that makes the engine load
 # Metamod and the sourcemod.vdf that makes Metamod load SourceMod. The branch
-# is the first two components of the version (1.12.0-git1226 -> 1.12).
+# is the first two components of the version (1.12.0-git1231 -> 1.12).
 RUN set -eux; \
     mm_branch="$(echo "${METAMOD_VERSION}" | cut -d. -f1,2)"; \
     sm_branch="$(echo "${SOURCEMOD_VERSION}" | cut -d. -f1,2)"; \
