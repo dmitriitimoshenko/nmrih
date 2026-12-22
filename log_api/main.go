@@ -47,9 +47,8 @@ func main() {
 	server := gin.Default()
 	server.Use(CORSMiddleware())
 
-	ginMode := os.Getenv("GIN_MODE")
-	log.Println("GIN Mode set to: ", ginMode)
-	gin.SetMode(ginMode)
+	gin.SetMode(os.Getenv("GIN_MODE"))
+	log.Println("GIN Mode set to: ", gin.Mode())
 
 	redisConfig := &redisclientconfig.RedisConfig{
 		Addr:       os.Getenv("REDIS_ADDR"),

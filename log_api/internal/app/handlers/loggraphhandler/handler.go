@@ -15,6 +15,11 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+const (
+	errorKey = "error"
+	dataKey  = "data"
+)
+
 type Handler struct {
 	redisCache    redisCache
 	csvRepository csvRepository
@@ -57,27 +62,27 @@ func NewLogGraphHandler(
 func (h *Handler) Graph(ctx *gin.Context) {
 	graphTypeParam, ok := ctx.GetQuery("type")
 	if !ok {
-		ctx.JSON(http.StatusBadRequest, gin.H{"error": "invalid graph type"})
+		ctx.JSON(http.StatusBadRequest, gin.H{errorKey: "invalid graph type"})
 		ctx.Abort()
 		return
 	}
 	graphType := enums.GraphType(graphTypeParam)
 	if !graphType.IsValid() {
-		ctx.JSON(http.StatusBadRequest, gin.H{"error": "invalid graph type"})
+		ctx.JSON(http.StatusBadRequest, gin.H{errorKey: "invalid graph type"})
 		ctx.Abort()
 		return
 	}
 
 	cached, err := h.getCacheIfApplicable(ctx, graphType)
 	if err != nil {
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.JSON(http.StatusInternalServerError, gin.H{errorKey: err.Error()})
 		ctx.Abort()
 		return
 	}
 	if cached != nil {
 		var response gin.H
 		if err := json.Unmarshal([]byte(*cached), &response); err != nil {
-			ctx.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+			ctx.JSON(http.StatusInternalServerError, gin.H{errorKey: err.Error()})
 			ctx.Abort()
 			return
 		}
@@ -98,7 +103,7 @@ func (h *Handler) Graph(ctx *gin.Context) {
 	}
 
 	if err := h.saveCacheIfApplicable(ctx, graphType, response); err != nil {
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.JSON(http.StatusInternalServerError, gin.H{errorKey: err.Error()})
 		ctx.Abort()
 		return
 	}
@@ -114,14 +119,14 @@ func (h *Handler) readLogsIfNeeded(ctx *gin.Context, graphType enums.GraphType) 
 
 	data, err := h.csvRepository.GetAllCSVData()
 	if err != nil {
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.JSON(http.StatusInternalServerError, gin.H{errorKey: err.Error()})
 		ctx.Abort()
 		return nil, false
 	}
 
 	logs, err := h.csvParser.Parse(data)
 	if err != nil {
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.JSON(http.StatusInternalServerError, gin.H{errorKey: err.Error()})
 		ctx.Abort()
 		return nil, false
 	}
@@ -164,27 +169,27 @@ func (h *Handler) getResponseByGraphType(graphType enums.GraphType, logs []*dto.
 	switch graphType {
 	case enums.GraphTypes.TopTimeSpentGraphType():
 		{
-			return gin.H{"data": h.graphService.TopTimeSpent(logs)}, true
+			return gin.H{dataKey: h.graphService.TopTimeSpent(logs)}, true
 		}
 	case enums.GraphTypes.TopCountriesGraphType():
 		{
-			return gin.H{"data": h.graphService.TopCountries(logs)}, true
+			return gin.H{dataKey: h.graphService.TopCountries(logs)}, true
 		}
 	case enums.GraphTypes.PlayersInfoGraphType():
 		{
 			result, err := h.graphService.PlayersInfo()
 			if err != nil {
-				return gin.H{"error": err.Error()}, false
+				return gin.H{errorKey: err.Error()}, false
 			}
-			return gin.H{"data": result}, true
+			return gin.H{dataKey: result}, true
 		}
 	case enums.GraphTypes.OnlineStatisticsGraphType():
 		{
-			return gin.H{"data": h.graphService.OnlineStatistics(logs)}, true
+			return gin.H{dataKey: h.graphService.OnlineStatistics(logs)}, true
 		}
 	default:
 		{
-			return gin.H{"data": "none"}, true
+			return gin.H{dataKey: "none"}, true
 		}
 	}
 }
