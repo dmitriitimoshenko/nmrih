@@ -25,6 +25,8 @@
 log_api/vendor
 log_api/main
 log_api/cover.out
+log_frontend/node_modules
+log_frontend/dist
 traefik/acme/
 # steamcmd install + srcds logs, both bind-mounted into the containers
 server_data/

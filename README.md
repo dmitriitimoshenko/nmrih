@@ -28,12 +28,11 @@ nmrih/
 │   ├── cmd/servercheck/      # CLI: is the server reachable from outside and listed on Steam?
 │   └── internal/             # Source code for log parsing, CSV generation, etc.
 ├── log_frontend/             # React-based dashboard application
-│   ├── public/
-│   │   └── index.html        # HTML template
+│   ├── index.html            # HTML template
 │   ├── src/
 │   │   ├── components/       # Reusable React components (e.g., TopTimeChart, CountryPieChart, PlayersInfo, Controls)
 │   │   ├── hooks/            # Custom hooks (e.g., useTopTimeChartData, useWindowDimensions)
-│   │   ├── App.js            # Main application component
+│   │   ├── App.jsx           # Main application component
 │   │   └── App.css           # Global styles (dark theme, responsive design)
 │   └── package.json          # Frontend dependencies and scripts
 ├── sourcemod/                # SourceMod plugins, compiled and shipped by this repo
@@ -319,7 +318,7 @@ Three things worth knowing when reading the output:
   `NMRIH_EXTRA_ARGS`, ...). Custom maps and addons go into
   `server_data/nmrih/` and survive rebuilds.
 - **API Endpoints:**  
-  Adjust the API URLs in the frontend source code (`log_frontend/src/App.js` and related components) if your backend endpoints or proxy settings change.
+  Adjust the API URLs in the frontend source code (`log_frontend/src/App.jsx` and related components) if your backend endpoints or proxy settings change.
 - **Styling:**  
   Modify the dark theme and responsive layout via `log_frontend/src/App.css`.
 - **Extending Functionality:**  
